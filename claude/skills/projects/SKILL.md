@@ -10,7 +10,7 @@ Each repo's own `CLAUDE.md` is the source of truth for working in it: branching,
 
 | Repo | Path | Visibility | Purpose | Issues |
 |---|---|---|---|---|
-| `homekube` | `~/Projects/kube/homekube` | public | Kubernetes on 4x Raspberry Pi 5: specs, decisions, changelog | `jangroth/homekube`, shared by all three |
+| `homekube` | `~/Projects/kube/homekube` | public | Kubernetes on 4x Raspberry Pi 5: cluster-wide ADRs and glossary | `jangroth/homekube`, shared by all three |
 | `homekube-main` | `~/Projects/kube/homekube/homekube-main` | public | Ansible provisioning, k8s install, ArgoCD bootstrap | → `jangroth/homekube`, label `repo:homekube-main` |
 | `homekube-apps` | `~/Projects/kube/homekube/homekube-apps` | public | ArgoCD Applications (App-of-Apps), watched by the cluster | → `jangroth/homekube`, label `repo:homekube-apps` |
 | `homekube-bakery` | `~/Projects/homekube-bakery` | public | Builds and publishes every image homekube runs (GHCR, `linux/arm64`) | own repo |
@@ -27,7 +27,7 @@ Content from `ai-gateway` (hostnames, grants, credentials setup) and `herminator
 ## How they connect
 
 - **Images**: homekube builds no images. Bakery publishes them; consumers pin by tag and digest with a `# renovate:` comment. What an image guarantees is in bakery's `CONTRACT.md`. Request image changes as bakery issues. A major tag bump means the contract broke: review by hand.
-- **Hermes**: herminator owns the chart (`chart/`) and consumes bakery's Hermes image. `homekube-apps` owns the thin ArgoCD `Application` and Dex `staticClients` wiring. A material change on the homekube-apps side is logged in herminator's and homekube's `DECISIONS.md`/`CHANGELOG.md`.
+- **Hermes**: herminator owns the chart (`chart/`) and consumes bakery's Hermes image. `homekube-apps` owns the thin ArgoCD `Application` and Dex `staticClients` wiring. A change that needs both sides gets a PR in each repo, cross-linked; a decision worth keeping becomes an ADR in the repo that owns it.
 - **Hermes state**: `herminator-state` is read-only: every commit comes from herminator's hourly export, which overwrites anything else, so commit nothing to it. Read it to see what Hermes is actually running. Change what gets exported in `stateExport` in herminator's `chart/values.yaml`, and change Hermes itself through herminator or the running instance.
 - **New app on the cluster**: add an Application manifest to `homekube-apps` (wave folder + `applications/kustomization.yaml`); ArgoCD syncs once it merges to `main`. Wave layout and sync rules: `homekube-apps/CLAUDE.md`.
 - **Gateway**: merging `policy.hujson` to `main` in `ai-gateway` applies it to the live tailnet. Access changes there can break Claude Code on this machine.
