@@ -29,3 +29,19 @@ Plugins are declared, not vendored: `install.sh` adds each `extraKnownMarketplac
 ## Skills
 
 `allowed-tools` only when a skill needs to pre-approve tools; keep it minimal.
+
+## Agent skills
+
+Use a Matt Pocock skill whenever one covers the task (spec, tickets, grilling, glossary/ADRs, triage, PR body, review), in place of hand-writing the equivalent. Many run only as slash commands (`/to-spec`, `/to-tickets`, `/grill-with-docs`, `/triage`): ask the user to run the command.
+
+### Issue tracker
+
+Read and write issues on `jangroth/agentic-ai` with the `gh` commands in `docs/agents/issue-tracker.md`.
+
+### Triage labels
+
+The default label names; see `docs/agents/triage-labels.md`.
+
+### Domain docs
+
+Single-context: `GLOSSARY.md` at the root, ADRs in `docs/adr/` written through `domain-modeling`. See `docs/agents/domain.md`.
