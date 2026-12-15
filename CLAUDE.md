@@ -32,7 +32,7 @@ Plugins are declared, not vendored: `install.sh` adds each `extraKnownMarketplac
 
 ## Agent skills
 
-Use a Matt Pocock skill whenever one covers the task (spec, tickets, grilling, glossary/ADRs, triage, PR body, review), in place of hand-writing the equivalent. Many run only as slash commands (`/to-spec`, `/to-tickets`, `/grill-with-docs`, `/triage`): ask the user to run the command.
+Use a Matt Pocock skill whenever one covers the task (spec, tickets, grilling, glossary/ADRs, triage, PR body, review), in place of hand-writing the equivalent.
 
 ### Issue tracker
 
