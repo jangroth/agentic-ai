@@ -30,4 +30,4 @@ Never commit to `main`. Every change reaches it through a PR, rebased onto `main
 
 ## Code Comments
 
-Comments are sparse: one line stating a non-obvious constraint or invariant of the code as it stands, written for a reader who already knows the code. Write it for the dependency versions in use, as if the code always targeted them (`No -v: it is --validate`). Change history, earlier versions and rationale belong in the commit message.
+Most code carries no comment. Add one only when a reader who knows the code would otherwise get it wrong: one line stating a constraint or invariant of the code on the page. History, earlier versions and removed code belong in the commit message.
