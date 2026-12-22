@@ -19,6 +19,7 @@ Each repo's own `CLAUDE.md` is the source of truth for working in it: branching,
 | `ai-gateway` | `~/Projects/ai-gateway` | **private** | Tailnet policy for the Aperture gateway `ai` (this machine's `ANTHROPIC_BASE_URL`) | own repo |
 | `dotfiles` | `~/Projects/dotfiles` | public | Shell, editor, git, tmux, terminal config for macOS/Linux | own repo |
 | `agentic-ai` | `~/Projects/agentic-ai` | public | Claude Code config: skills, commands, settings, `~/.claude/CLAUDE.md` | own repo |
+| `dashboard-tablet` | `~/Projects/dashboard-tablet` | **private** | Huawei tablet on the desk showing homekube Grafana over the tailnet: decisions, adb setup and debloat scripts | own repo |
 
 `homekube-main` and `homekube-apps` are separate git repos nested inside `homekube` (gitignored there).
 
